@@ -57,6 +57,35 @@ This builds the production app, starts it on a free localhost port with a tempor
 - Per-IP rate limiting returns 429.
 - `npm run export:waitlist` prints the stored signup as CSV.
 
+## Deploy on Coolify
+
+The repo ships a multi-stage `Dockerfile` (Next.js standalone output, non-root user, port 3000) and a `docker-compose.yml` for a local stand-in.
+
+Local stand-in:
+
+```bash
+docker compose up -d --build   # http://localhost:3000
+```
+
+Production on Coolify:
+
+1. Push the repo and deploy the branch you want live (e.g. `therzzzn/cvsh-coming-soon`).
+2. In Coolify: **New Resource → Git Repository** → pick the repo and branch → set **Build Pack** to `Dockerfile`.
+3. Set the container port to `3000` (the app listens on `0.0.0.0:3000`; the image `EXPOSE`s 3000).
+4. Add **persistent storage**: mount a volume at `/app/data`. The SQLite file lives at `/app/data/waitlist.db`, so signups survive redeploys. No env vars are required; `WAITLIST_DB_PATH` defaults to that path inside the image.
+5. Add the domain `cvshmag.com` to the resource. Coolify's Traefik handles HTTPS automatically. If DNS for the domain is proxied through Cloudflare, set the record to **DNS only** (grey cloud) at least for the first deploy so the Let's Encrypt challenge can complete, and keep Cloudflare SSL/TLS mode at **Full** (or Full strict) if you re-enable the proxy later.
+
+Export the waitlist from the running container (Coolify terminal, or `docker exec` on the host):
+
+```bash
+# Print CSV to stdout
+node scripts/export-waitlist.mjs
+
+# Or write a CSV file and copy it out
+node scripts/export-waitlist.mjs --out /app/data/waitlist.csv
+docker cp <container>:/app/data/waitlist.csv ./waitlist.csv
+```
+
 ## Scripts
 
 | Script                    | Purpose                                       |
