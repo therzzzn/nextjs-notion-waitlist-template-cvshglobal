@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt =
   "CVSH MAG — A curated lens of art, music, fashion, and culture.";
 export const size = {
