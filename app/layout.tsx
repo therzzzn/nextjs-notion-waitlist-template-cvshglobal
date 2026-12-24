@@ -1,18 +1,53 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Roboto, Roboto_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Toaster } from "@/components/ui/sonner";
 
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+// Self-hosted variable fonts (latin subset). These are the same font files
+// next/font/google downloaded at build time, vendored so that `next build`
+// needs no live access to Google Fonts — Google occasionally serves a legacy
+// CSS variant that Next 14 cannot parse, which made Docker/CI builds flaky.
+// Weights 400/500/700 are declared discretely, exactly as before.
+const roboto = localFont({
+  src: [
+    {
+      path: "./fonts/roboto-latin-variable.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/roboto-latin-variable.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/roboto-latin-variable.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-roboto",
   display: "swap",
 });
 
-const robotoMono = Roboto_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const robotoMono = localFont({
+  src: [
+    {
+      path: "./fonts/roboto-mono-latin-variable.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/roboto-mono-latin-variable.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/roboto-mono-latin-variable.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-roboto-mono",
   display: "swap",
 });
