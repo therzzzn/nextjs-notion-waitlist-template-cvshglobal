@@ -1,40 +1,27 @@
 import Link from "next/link";
-import { Button } from "./ui/button";
 import { motion } from "framer-motion";
-import { FaGithub } from "react-icons/fa6";
-import { SiNotion } from "react-icons/si";
-
 import { containerVariants, itemVariants } from "@/lib/animation-variants";
 
 export default function Header() {
   return (
-    <motion.div
+    <motion.header
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="fixed flex right-0 left-0 justify-between top-0 z-[50] m-4">
+      className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 sm:px-8">
       <motion.div variants={itemVariants}>
-        <Link href="https://lakshaybhushan.notion.site/15e45b25609e80408f83ebb97b45882b?v=c949c24dff4a42b3baa31bfb3e8a3354" rel="noopener noreferrer" target="_blank">
-          <Button
-            size="sm"
-            variant="secondary"
-            className="text-yellow-50 transition-all duration-150 ease-linear md:hover:text-yellow-200">
-            <SiNotion className="md:mr-1.5" />
-            <span className="hidden md:inline">Notion DB sample</span>
-          </Button>
+        <Link
+          href="/"
+          aria-label="CVSH MAG"
+          className="font-mono text-sm font-medium uppercase tracking-[0.3em] text-white transition-opacity duration-300 hover:opacity-70">
+          CVSH MAG
         </Link>
       </motion.div>
-      <motion.div variants={itemVariants}>
-        <Link href="https://github.com/lakshaybhushan/nextjs-notion-waitlist-template/fork" rel="noopener noreferrer" target="_blank">
-          <Button
-            size="sm"
-            variant="secondary"
-            className="text-yellow-50 transition-all duration-150 ease-linear md:hover:text-yellow-200">
-            <FaGithub className="md:mr-1.5" />
-            <span className="hidden md:inline">Use this template</span>
-          </Button>
-        </Link>
+      <motion.div
+        variants={itemVariants}
+        className="hidden font-mono text-[10px] uppercase tracking-[0.3em] text-white/50 sm:block">
+        A curated lens
       </motion.div>
-    </motion.div>
+    </motion.header>
   );
 }

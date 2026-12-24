@@ -6,40 +6,43 @@ import { containerVariants, itemVariants } from "@/lib/animation-variants";
 export default function CTA() {
   return (
     <motion.div
-      className="flex w-full max-w-2xl flex-col gap-2"
+      className="flex w-full max-w-2xl flex-col gap-3"
       variants={containerVariants}
       initial="hidden"
       animate="visible">
-      <motion.div variants={itemVariants}>
-        <div className="flex items-center justify-center">
-          <div className="flex w-fit items-center justify-center rounded-full bg-muted/80 text-center">
-            <AnimatedShinyText className="px-4 py-1">
-              <span>Coming soon!</span>
-            </AnimatedShinyText>
-          </div>
+      <motion.div variants={itemVariants} className="flex justify-center">
+        <div className="flex w-fit items-center justify-center rounded-full border border-white/20 bg-white/5 text-center">
+          <AnimatedShinyText className="px-4 py-1.5 font-mono text-xs uppercase tracking-[0.25em]">
+            <span>Coming soon</span>
+          </AnimatedShinyText>
         </div>
       </motion.div>
 
       <motion.img
-        src="/logo.svg"
-        alt="logo"
-        className="mx-auto h-24 w-24"
+        src="/cvsh-mag-mark.svg"
+        alt="CVSH MAG"
+        className="mx-auto mt-4 h-20 w-20 opacity-90"
         variants={itemVariants}
       />
 
       <motion.div variants={itemVariants}>
         <TextBlur
-          className="text-center text-3xl font-medium tracking-tighter sm:text-5xl"
-          text="A Simple Next.js Waitlist Template with Notion as CMS"
+          className="text-center text-5xl font-bold uppercase tracking-tight text-white sm:text-7xl"
+          text="CVSH MAG"
         />
       </motion.div>
 
       <motion.div variants={itemVariants}>
-        <TextBlur
-          className="mx-auto max-w-[27rem] pt-1.5 text-center text-base text-zinc-300 sm:text-lg"
-          text="Join the waitlist to get early access of the product and recieve updates on the progress!"
-          duration={0.8}
-        />
+        <p className="mx-auto max-w-xl text-center font-mono text-xs uppercase tracking-[0.2em] text-white/60 sm:text-sm">
+          A curated lens of art, music, fashion, and culture.
+        </p>
+      </motion.div>
+
+      <motion.div variants={itemVariants}>
+        <p className="mx-auto max-w-md text-center text-sm leading-relaxed text-white/50">
+          The digital magazine is almost here. Join the list for first access
+          and occasional dispatches.
+        </p>
       </motion.div>
     </motion.div>
   );

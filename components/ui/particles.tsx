@@ -78,6 +78,7 @@ const Particles: React.FC<ParticlesProps> = ({
   const initCanvas = useCallback(() => {
     resizeCanvas();
     drawParticles();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quantity, color]);
 
   useEffect(() => {
@@ -109,10 +110,12 @@ const Particles: React.FC<ParticlesProps> = ({
     return () => {
       window.removeEventListener("resize", initCanvas);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [color, initCanvas]);
 
   useEffect(() => {
     onMouseMove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mousePosition.x, mousePosition.y]);
 
   useEffect(() => {
@@ -166,7 +169,7 @@ const Particles: React.FC<ParticlesProps> = ({
     const translateY = 0;
     const pSize = Math.floor(Math.random() * 2) + size;
     const alpha = 0;
-    const targetAlpha = parseFloat((Math.random() * 0.6 + 0.1).toFixed(1));
+    const targetAlpha = parseFloat((Math.random() * 0.35 + 0.05).toFixed(2));
     const dx = (Math.random() - 0.5) * 0.1;
     const dy = (Math.random() - 0.5) * 0.1;
     const magnetism = 0.1 + Math.random() * 4;

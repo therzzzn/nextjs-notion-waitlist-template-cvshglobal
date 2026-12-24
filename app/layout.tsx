@@ -1,15 +1,45 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { Roboto, Roboto_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
-import { Analytics } from "@vercel/analytics/react";
 
-const FigtreeFont = Figtree({ subsets: ["latin"] });
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+  display: "swap",
+});
+
+const robotoMono = Roboto_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto-mono",
+  display: "swap",
+});
+
+const description =
+  "CVSH MAG is a curated lens of art, music, fashion, and culture. Join the waitlist for first access when the magazine launches.";
 
 export const metadata: Metadata = {
-  title: "Next.js + Notion — Waitlist Template",
-  description:
-    "A simple Next.js waitlist template with Notion as CMS and Resend to send emails created with React Email and Upstash Redis for rate limiting. Deployed on Vercel.",
+  metadataBase: new URL("https://cvshmag.com"),
+  title: {
+    default: "CVSH MAG — Coming Soon",
+    template: "%s — CVSH MAG",
+  },
+  description,
+  applicationName: "CVSH MAG",
+  openGraph: {
+    type: "website",
+    url: "https://cvshmag.com/",
+    siteName: "CVSH MAG",
+    title: "CVSH MAG — Coming Soon",
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CVSH MAG — Coming Soon",
+    description,
+  },
 };
 
 export default function RootLayout({
@@ -18,27 +48,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <meta property="og:image" content="/opengraph-image.png" />
-      <meta property="og:image:type" content="image/png" />
-      <meta property="og:image:width" content="1280" />
-      <meta property="og:image:height" content="832" />
-      <meta
-        property="og:site_name"
-        content="Next.js + Notion — Waitlist Template"
-      />
-      <meta
-        property="og:url"
-        content="https://nextjs-notion-waitlist.vercel.app/"
-      />
-      <meta name="twitter:image" content="/twitter-image.png" />
-      <meta name="twitter:image:type" content="image/png" />
-      <meta name="twitter:image:width" content="1280" />
-      <meta name="twitter:image:height" content="832" />
-      <body className={FigtreeFont.className}>
+    <html
+      lang="en"
+      className={`dark ${roboto.variable} ${robotoMono.variable}`}
+      suppressHydrationWarning>
+      <body className="min-h-screen bg-black font-mono text-white antialiased">
         {children}
-        <Toaster richColors position="top-center" />
-        <Analytics />
+        <Toaster position="top-center" />
       </body>
     </html>
   );
