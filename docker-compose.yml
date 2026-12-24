@@ -1,0 +1,17 @@
+# Local stand-in for the Coolify deployment: one command, same Dockerfile.
+#   docker compose up -d --build
+# The named volume keeps waitlist.db across restarts and rebuilds.
+services:
+  web:
+    build: .
+    image: cvsh-mag-coming-soon:local
+    ports:
+      - "3000:3000"
+    environment:
+      WAITLIST_DB_PATH: /app/data/waitlist.db
+    volumes:
+      - waitlist-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  waitlist-data:
