@@ -12,7 +12,10 @@ for (let i = 0; i < args.length; i += 1) {
 }
 
 const configuredPath = process.env.WAITLIST_DB_PATH?.trim();
-const dbPath = path.resolve(process.cwd(), configuredPath || "data/waitlist.db");
+const dbPath = path.resolve(
+  process.cwd(),
+  configuredPath || "data/waitlist.db",
+);
 
 let rows = [];
 if (fs.existsSync(dbPath)) {
@@ -25,14 +28,18 @@ if (fs.existsSync(dbPath)) {
       .get();
     if (table) {
       rows = db
-        .prepare("SELECT id, name, email, created_at FROM signups ORDER BY id ASC")
+        .prepare(
+          "SELECT id, name, email, created_at FROM signups ORDER BY id ASC",
+        )
         .all();
     }
   } finally {
     db.close();
   }
 } else {
-  console.error(`No waitlist database found at ${dbPath}; exporting header only.`);
+  console.error(
+    `No waitlist database found at ${dbPath}; exporting header only.`,
+  );
 }
 
 function escapeCsv(value) {
@@ -46,9 +53,7 @@ function escapeCsv(value) {
 const header = ["id", "name", "email", "created_at"];
 const lines = [
   header.join(","),
-  ...rows.map((row) =>
-    header.map((key) => escapeCsv(row[key])).join(","),
-  ),
+  ...rows.map((row) => header.map((key) => escapeCsv(row[key])).join(",")),
 ];
 const csv = `${lines.join("\n")}\n`;
 

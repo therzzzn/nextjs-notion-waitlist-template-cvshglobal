@@ -10,8 +10,7 @@ const EMAIL_PATTERN =
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/g;
 
 export type SignupValidationResult =
-  | { ok: true; name: string; email: string }
-  | { ok: false; error: string };
+  { ok: true; name: string; email: string } | { ok: false; error: string };
 
 export function normalizeName(value: string): string {
   return value.replace(CONTROL_CHARACTERS, " ").trim().replace(/\s+/g, " ");

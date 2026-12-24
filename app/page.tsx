@@ -22,9 +22,7 @@ export default function Home() {
     setName(event.target.value);
   };
 
-  const handleWebsiteChange = (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
+  const handleWebsiteChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setWebsite(event.target.value);
   };
 

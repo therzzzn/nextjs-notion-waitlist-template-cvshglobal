@@ -48,7 +48,9 @@ function readCount(dbPath) {
 function readRows(dbPath) {
   const db = new Database(dbPath, { readonly: true });
   try {
-    return db.prepare("SELECT id, name, email, created_at FROM signups ORDER BY id").all();
+    return db
+      .prepare("SELECT id, name, email, created_at FROM signups ORDER BY id")
+      .all();
   } finally {
     db.close();
   }
@@ -156,7 +158,9 @@ try {
   check(
     "GET / has no template leftovers",
     foundForbidden.length === 0,
-    foundForbidden.length ? `found: ${foundForbidden.join(", ")}` : "none found",
+    foundForbidden.length
+      ? `found: ${foundForbidden.join(", ")}`
+      : "none found",
   );
   check(
     "GET / metadata names CVSH MAG",
@@ -171,7 +175,9 @@ try {
   });
   check(
     "POST valid signup returns 200",
-    created.status === 200 && created.json?.success === true && created.json?.duplicate === false,
+    created.status === 200 &&
+      created.json?.success === true &&
+      created.json?.duplicate === false,
     `status ${created.status}, body ${created.text}`,
   );
   let count = readCount(dbPath);
@@ -286,7 +292,9 @@ try {
   );
 } catch (error) {
   failed = true;
-  results.push(`FAIL  ${error instanceof Error ? error.message : String(error)}`);
+  results.push(
+    `FAIL  ${error instanceof Error ? error.message : String(error)}`,
+  );
 } finally {
   await stopServer();
   fs.rmSync(tmpDir, { recursive: true, force: true });

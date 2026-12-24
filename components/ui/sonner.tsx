@@ -14,8 +14,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           toast:
             "group toast group-[.toaster]:border-white/20 group-[.toaster]:bg-black group-[.toaster]:font-mono group-[.toaster]:text-white group-[.toaster]:shadow-lg",
           description: "group-[.toast]:text-white/60",
-          actionButton:
-            "group-[.toast]:bg-white group-[.toast]:text-black",
+          actionButton: "group-[.toast]:bg-white group-[.toast]:text-black",
           cancelButton:
             "group-[.toast]:bg-white/10 group-[.toast]:text-white/70",
         },

@@ -23,8 +23,8 @@ Copy `.env.example` to `.env.local` only if you want to move the database file:
 cp .env.example .env.local
 ```
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
+| Variable           | Default              | Purpose                                                                                                                               |
+| ------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `WAITLIST_DB_PATH` | `./data/waitlist.db` | Optional path to the SQLite database file. Relative paths resolve from the project root. The default `data/` directory is gitignored. |
 
 The app starts and accepts signups with zero environment variables set.
@@ -59,14 +59,14 @@ This builds the production app, starts it on a free localhost port with a tempor
 
 ## Scripts
 
-| Script | Purpose |
-| --- | --- |
-| `npm run dev` | Start the development server. |
-| `npm run build` | Create a production build. |
-| `npm run start` | Serve the production build. |
-| `npm run lint` | Run ESLint. |
-| `npm run verify` | Build and run the end-to-end localhost check. |
-| `npm run export:waitlist` | Print or write every signup as CSV. |
+| Script                    | Purpose                                       |
+| ------------------------- | --------------------------------------------- |
+| `npm run dev`             | Start the development server.                 |
+| `npm run build`           | Create a production build.                    |
+| `npm run start`           | Serve the production build.                   |
+| `npm run lint`            | Run ESLint.                                   |
+| `npm run verify`          | Build and run the end-to-end localhost check. |
+| `npm run export:waitlist` | Print or write every signup as CSV.           |
 
 ## Signup API
 
