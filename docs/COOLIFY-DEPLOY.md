@@ -120,20 +120,42 @@ same as the default.
 
 ---
 
-## 6. Putting updates live
+## 6. Putting updates live — deploy on every GitHub push
 
-The app has no admin/content to edit — the page code is in GitHub.
+The app has no admin/content to edit — the page code is in GitHub. To make a push
+deploy the site automatically, wire the Coolify app to GitHub **once**:
 
-1. Push (or ask for a push) to `yoda` (or `cvsh-coming-soon`) on GitHub.
-2. In Coolify, either click **Redeploy** on the app, or set up the webhook once:
-   Coolify → app → **Webhooks** → copy the GitHub webhook URL → GitHub repo →
-   Settings → Webhooks → Add webhook → paste URL, content type `application/json`,
-   event "just the push event".
-3. The redeploy rebuilds the image and restarts the container. The waitlist file stays
-   in the volume, so signups survive every redeploy.
+**Option A — the webhook (works on the public repo, no GitHub App needed):**
 
-Rolling back: in GitHub, `git revert` the bad commit (or ask Isaac to), then Redeploy.
-Coolify's **Deployments** list also lets you redeploy an earlier successful build.
+1. In Coolify → your app → **Webhooks** tab. Copy the **GitHub webhook URL**
+   (the `…/webhooks/source/github/events/…` one, not the Manual Deploy URL).
+2. On GitHub → repo → **Settings → Webhooks → Add webhook**:
+   - **Payload URL**: paste the Coolify URL
+   - **Content type**: `application/json`
+   - **Which events?**: "Just the push event"
+   - keep **Active** ticked → **Add webhook** (GitHub sends a ping — Coolify answers it)
+3. That is it. Every push to the branch Coolify is set to (`yoda`, or
+   `cvsh-coming-soon` — the branch configured in step 1.7) rebuilds and restarts the app.
+
+**Option B — Coolify GitHub App (optional, for all repos at once):**
+Coolify → **Sources** → **GitHub App** → follow the wizard, pick the repo; Coolify then
+deploys automatically on push with no per-repo webhook to paste.
+
+After either, test it: make any small commit (or ask Isaac to), watch the deployment
+run by itself. The redeploy rebuilds the image and restarts the container; the waitlist
+file stays in the `/app/data` volume, so signups survive every deploy.
+
+**Which GitHub account holds the repo?** As of 2026-12-26 there is no CVSH GitHub
+organisation — the repo lives under the personal account
+[`therzzzn/nextjs-notion-waitlist-template-cvshglobal`](https://github.com/therzzzn/nextjs-notion-waitlist-template-cvshglobal)
+(public). If it is moved under an organisation later, just re-check the webhook URL on
+that account's repo settings. Coolify can also clone from a Codeberg repo
+(the CVSH Codeberg org is `codeberg.org/cvsh`; the Elysian theme itself is on Codeberg
+under `rzzzn`) — the same Dockerfile playbook applies, point the app at the Codeberg URL.
+
+Rolling back: in GitHub, `git revert` the bad commit (or ask Isaac to), then push — the
+webhook redeploys. Coolify's **Deployments** list also lets you redeploy an earlier
+successful build by hand.
 
 ---
 
