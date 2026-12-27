@@ -146,7 +146,6 @@ try {
   check("GET / shows CVSH MAG", html.includes("CVSH MAG"));
   const forbidden = [
     "notion",
-    "cvsh global",
     "lakshaybhushan",
     "lakshay",
     "blakssh",
@@ -166,6 +165,11 @@ try {
     "GET / metadata names CVSH MAG",
     /<title[^>]*>[^<]*CVSH MAG[^<]*<\/title>/i.test(html) &&
       lowerHtml.includes("og:site_name"),
+  );
+  check(
+    "GET / footer links to CVSH GLOBAL",
+    html.includes("https://www.cvshglobal.com") &&
+      html.includes("CVSH GLOBAL"),
   );
 
   // 2. Valid signup

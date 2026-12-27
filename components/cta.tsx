@@ -34,7 +34,10 @@ export default function CTA() {
 
       <motion.div variants={itemVariants}>
         <p className="mx-auto max-w-xl text-center font-mono text-xs uppercase tracking-[0.2em] text-white/60 sm:text-sm">
-          A curated lens of art, music, fashion, and culture.
+          <span className="block">A curated lens of</span>
+          <span className="block text-base sm:text-lg">
+            Art, music, fashion, and culture.
+          </span>
         </p>
       </motion.div>
 
