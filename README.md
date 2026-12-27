@@ -59,6 +59,8 @@ This builds the production app, starts it on a free localhost port with a tempor
 
 ## Deploy on Coolify
 
+Full click-by-click playbook for the VPS (Coolify + Cloudflare DNS + verification + troubleshooting): **[docs/COOLIFY-DEPLOY.md](docs/COOLIFY-DEPLOY.md)**.
+
 The repo ships a multi-stage `Dockerfile` (Next.js standalone output, non-root user, port 3000) and a `docker-compose.yml` for a local stand-in.
 
 Local stand-in:
@@ -69,7 +71,7 @@ docker compose up -d --build   # http://localhost:3000
 
 Production on Coolify:
 
-1. Push the repo and deploy the branch you want live (e.g. `therzzzn/cvsh-coming-soon`).
+1. Push the repo and deploy the branch you want live (`yoda`, or `cvsh-coming-soon` — they are the same commit).
 2. In Coolify: **New Resource → Git Repository** → pick the repo and branch → set **Build Pack** to `Dockerfile`.
 3. Set the container port to `3000` (the app listens on `0.0.0.0:3000`; the image `EXPOSE`s 3000).
 4. Add **persistent storage**: mount a volume at `/app/data`. The SQLite file lives at `/app/data/waitlist.db`, so signups survive redeploys. No env vars are required; `WAITLIST_DB_PATH` defaults to that path inside the image.
