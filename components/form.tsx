@@ -107,7 +107,7 @@ export default function Form({
       <motion.div
         variants={itemVariants}
         className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
-        One email when we launch. Nothing more.
+        An email when we launch.
       </motion.div>
     </motion.form>
   );
